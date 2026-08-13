@@ -1,0 +1,11 @@
+// ============================================================
+// custom-bootstrap.scss
+// Importa las variables personalizadas y luego Bootstrap 5
+// ============================================================
+
+// 1. Nuestras variables (overrides)
+@import 'variables';
+
+// 2. Bootstrap SASS completo
+@import 'bootstrap/scss/bootstrap';
+
