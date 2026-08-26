@@ -1,14 +1,16 @@
 // ============================================================
-// ContactSection — Horarios, dirección y mapa
+// ContactSection — Horarios, dirección y mapa de Viedma
 // ============================================================
 import ContactCard from '../ui/ContactCard';
 import SectionTitle from '../ui/SectionTitle';
 import {
   BUSINESS_HOURS,
-  BUSINESS_FULL_ADDRESS,
+  BUSINESS_ADDRESS,
+  BUSINESS_CITY,
+  BUSINESS_POSTAL,
   GOOGLE_MAPS_EMBED_URL,
   WHATSAPP_LINK,
-  SATURDAY_HOURS,
+  WHATSAPP_DISPLAY,
   CLOSED_DAYS,
 } from '../../config/constants';
 
@@ -19,10 +21,10 @@ export default function ContactSection() {
 
         {/* ── Título ── */}
         <SectionTitle
-          eyebrow="Encontranos"
+          eyebrow="Encontranos en Viedma"
           title="Horarios y "
           accentWord="ubicación"
-          subtitle="Visitanos en nuestro local o contactanos a través de cualquiera de nuestros canales. Siempre estamos para ayudarte."
+          subtitle="Visitanos en nuestro local en el centro de Viedma o consultanos por WhatsApp. ¡Siempre estamos para ayudarte!"
         />
 
         <div className="row gy-4 align-items-start">
@@ -34,7 +36,7 @@ export default function ContactSection() {
               {/* Horarios */}
               <ContactCard icon="bi-clock-fill" title="Horarios de Atención">
                 {BUSINESS_HOURS.map((hour) => (
-                  <div key={hour.days}>
+                  <div key={hour.days} className={hour.days !== BUSINESS_HOURS[0].days ? 'mt-3 pt-3 border-top' : ''}>
                     <div className="fw-semibold text-dark mb-1">
                       <i className="bi bi-calendar3 me-2 text-warning"></i>
                       {hour.days}
@@ -47,36 +49,35 @@ export default function ContactSection() {
                         </span>
                         {hour.morning}
                       </span>
-                      <span>
-                        <span className="hours-badge me-2">
-                          <i className="bi bi-moon-fill"></i>
-                          Tarde
+                      {hour.afternoon && (
+                        <span>
+                          <span className="hours-badge me-2">
+                            <i className="bi bi-moon-fill"></i>
+                            Tarde
+                          </span>
+                          {hour.afternoon}
                         </span>
-                        {hour.afternoon}
-                      </span>
-                    </div>
-                    <div className="mt-2 small text-secondary">
-                      <i className="bi bi-info-circle me-1"></i>
-                      {SATURDAY_HOURS}
-                    </div>
-                    <div className="small text-muted">
-                      <i className="bi bi-x-circle me-1"></i>
-                      {CLOSED_DAYS}
+                      )}
                     </div>
                   </div>
                 ))}
+                <div className="mt-3 pt-2 border-top small text-muted">
+                  <i className="bi bi-x-circle me-1 text-danger"></i>
+                  {CLOSED_DAYS}
+                </div>
               </ContactCard>
 
               {/* Dirección */}
               <ContactCard icon="bi-geo-alt-fill" title="Dirección del Local">
-                <div className="fw-semibold text-dark mb-1">{BUSINESS_FULL_ADDRESS}</div>
-                <div className="small">
+                <div className="fw-semibold text-dark mb-1">{BUSINESS_ADDRESS}</div>
+                <div className="text-secondary">{BUSINESS_POSTAL} {BUSINESS_CITY}</div>
+                <div className="small mt-1">
                   <i className="bi bi-car-front-fill me-1 text-warning"></i>
-                  Estacionamiento disponible en la zona
+                  Centro de Viedma, fácil acceso y estacionamiento cercano
                 </div>
                 <div className="mt-3">
                   <a
-                    href={`https://maps.google.com/?q=${encodeURIComponent(BUSINESS_FULL_ADDRESS)}`}
+                    href={`https://maps.google.com/?q=Tucumán+43,+Viedma,+Río+Negro,+Argentina`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline-warning btn-sm fw-semibold"
@@ -91,8 +92,12 @@ export default function ContactSection() {
 
               {/* WhatsApp */}
               <ContactCard icon="bi-whatsapp" title="Atención por WhatsApp" iconBg="rgba(37, 211, 102, 0.1)">
-                <p className="mb-3">
-                  Escribinos y te respondemos a la brevedad con toda la información que necesitás.
+                <p className="mb-1">
+                  Escribinos directamente y te respondemos a la brevedad.
+                </p>
+                <p className="fw-semibold text-dark mb-3">
+                  <i className="bi bi-telephone-fill me-2 text-success"></i>
+                  {WHATSAPP_DISPLAY}
                 </p>
                 <a
                   href={WHATSAPP_LINK}
@@ -116,9 +121,9 @@ export default function ContactSection() {
               {/* Header del mapa */}
               <div className="card-header bg-dark border-0 d-flex align-items-center gap-2 py-3 px-4">
                 <i className="bi bi-geo-alt-fill text-warning fs-5"></i>
-                <span className="text-white fw-semibold">Cómo llegar a RepuestosYA</span>
+                <span className="text-white fw-semibold">Tucumán 43, Viedma — Scalesi Hnos.</span>
                 <a
-                  href={`https://maps.google.com/?q=${encodeURIComponent(BUSINESS_FULL_ADDRESS)}`}
+                  href="https://maps.google.com/?q=Tucumán+43,+Viedma,+Río+Negro,+Argentina"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ms-auto btn btn-outline-warning btn-sm fw-semibold"
@@ -130,21 +135,22 @@ export default function ContactSection() {
               </div>
 
               {/* Mapa embebido */}
-              <div className="map-container" style={{ borderRadius: 0, height: '420px' }}>
+              <div style={{ height: '420px', position: 'relative' }}>
                 <iframe
                   src={GOOGLE_MAPS_EMBED_URL}
-                  title="Ubicación de RepuestosYA en Google Maps"
+                  title="Ubicación de Scalesi Hnos. en Viedma, Río Negro"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  style={{ width: '100%', height: '100%', border: 'none' }}
                 ></iframe>
               </div>
 
-              {/* Dirección debajo del mapa */}
+              {/* Footer del mapa */}
               <div className="card-footer bg-light border-0 py-3 px-4">
                 <div className="d-flex align-items-center gap-2 text-secondary small">
                   <i className="bi bi-pin-map-fill text-warning"></i>
-                  <span>{BUSINESS_FULL_ADDRESS}</span>
+                  <span>Tucumán 43, R8500BEA Viedma, Río Negro, Argentina</span>
                 </div>
               </div>
             </div>

@@ -2,7 +2,8 @@
 // Utilidades para WhatsApp
 // ============================================================
 
-const WHATSAPP_NUMBER = '5491112345678'; // Reemplazar con número real (código país + código área + número)
+// +54 (2920) 610886 → sin +, sin espacios ni guiones
+const WHATSAPP_NUMBER = '5492920610886';
 
 /**
  * Genera un enlace de WhatsApp con un mensaje predefinido.

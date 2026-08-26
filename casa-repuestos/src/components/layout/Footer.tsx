@@ -1,7 +1,8 @@
 // ============================================================
 // Footer — Pie de página con redes, links y copyright
 // ============================================================
-import { BUSINESS_NAME, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_LINK } from '../../config/constants';
+import { BUSINESS_NAME, BUSINESS_TAGLINE, NAV_LINKS, SOCIAL_LINKS, WHATSAPP_LINK, WHATSAPP_DISPLAY } from '../../config/constants';
+import logoScalesi from '../../assets/local/logo-scalesi.png';
 
 export default function Footer() {
   const handleNavClick = (href: string) => {
@@ -20,14 +21,21 @@ export default function Footer() {
           {/* ── Brand ── */}
           <div className="col-12 col-md-4">
             <div className="mb-3">
-              <span className="fs-4 fw-black">
-                <i className="bi bi-gear-wide-connected me-2 text-warning"></i>
-                <span>Repuestos</span>
-                <span className="text-warning">YA</span>
-              </span>
+              <img
+                src={logoScalesi}
+                alt={`${BUSINESS_NAME} ${BUSINESS_TAGLINE}`}
+                style={{
+                  height: '68px',
+                  width: 'auto',
+                  objectFit: 'contain',
+                  borderRadius: '6px',
+                  background: '#fff',
+                  padding: '2px 6px',
+                }}
+              />
             </div>
             <p className="text-white-50 small mb-3">
-              Tu casa de repuestos automotores de confianza. Más de 20 años en el rubro con atención personalizada y calidad garantizada.
+              Tu casa de repuestos automotores de confianza en Viedma, Río Negro. Más de 20 años en el rubro con atención personalizada y calidad garantizada.
             </p>
             <div className="d-flex gap-2">
               {SOCIAL_LINKS.map((social) => (
@@ -89,12 +97,12 @@ export default function Footer() {
               </div>
               <div className="d-flex align-items-center gap-2">
                 <i className="bi bi-geo-alt-fill text-warning flex-shrink-0"></i>
-                <span>Av. San Martín 1234, Buenos Aires</span>
+                <span>Tucumán 43, Viedma, Río Negro</span>
               </div>
               <div className="d-flex align-items-center gap-2">
                 <i className="bi bi-whatsapp text-warning flex-shrink-0"></i>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="text-white-50 text-decoration-none">
-                  Escribinos por WhatsApp
+                  {WHATSAPP_DISPLAY}
                 </a>
               </div>
             </div>
@@ -108,7 +116,7 @@ export default function Footer() {
             &copy; {currentYear} <strong className="text-white">{BUSINESS_NAME}</strong>. Todos los derechos reservados.
           </p>
           <p className="text-white-50 small mb-0">
-            Hecho con <i className="bi bi-heart-fill text-danger mx-1"></i> en Argentina
+            Hecho con <i className="bi bi-heart-fill text-danger mx-1"></i> en Viedma, Patagonia
           </p>
         </div>
       </div>

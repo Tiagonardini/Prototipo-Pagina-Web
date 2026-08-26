@@ -83,10 +83,10 @@ export default function ChannelsSection() {
         {/* ── Feature highlights ── */}
         <div className="row gy-3 mt-4">
           {[
-            { icon: 'bi-truck', text: 'Envíos a todo el país' },
             { icon: 'bi-shield-lock-fill', text: 'Compra 100% segura' },
             { icon: 'bi-clock-history', text: 'Respuesta rápida' },
-            { icon: 'bi-star-fill', text: '+500 ventas concretadas' },
+            { icon: 'bi-whatsapp', text: 'Atención por WhatsApp' },
+            { icon: 'bi-star-fill', text: '+20 años de trayectoria' },
           ].map((feature) => (
             <div className="col-6 col-md-3" key={feature.text}>
               <div className="d-flex align-items-center gap-2 justify-content-center text-secondary">

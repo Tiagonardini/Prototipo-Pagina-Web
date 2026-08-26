@@ -9,7 +9,7 @@ export default function WhatsappFloat() {
       href={WHATSAPP_LINK}
       target="_blank"
       rel="noopener noreferrer"
-      className="whatsapp-float"
+      className="whatsapp-float d-none d-md-block"
       aria-label="Consultar por WhatsApp"
       id="whatsapp-float-btn"
     >

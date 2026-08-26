@@ -1,11 +1,10 @@
 // ============================================================
-// SpecialtySection — Rubros y marcas que trabaja el local
+// SpecialtySection — Rubros y marcas que trabaja Scalesi Hnos.
 // ============================================================
 import SectionTitle from '../ui/SectionTitle';
-import { SPECIALTIES, BRANDS } from '../../config/constants';
+import { SPECIALTIES, BRANDS, WHATSAPP_LINK } from '../../config/constants';
 
 export default function SpecialtySection() {
-  // Duplicamos las marcas para el ticker infinito
   const brandList = [...BRANDS, ...BRANDS];
 
   return (
@@ -17,7 +16,7 @@ export default function SpecialtySection() {
           eyebrow="Lo que hacemos"
           title="Nuestras "
           accentWord="especialidades"
-          subtitle="Cubrimos todos los sistemas de tu vehículo con repuestos de primera calidad y asesoramiento técnico especializado."
+          subtitle="Cubrimos todos los sistemas de tu vehículo con repuestos de primera calidad y asesoramiento técnico especializado en Viedma."
           dark
         />
 
@@ -38,7 +37,7 @@ export default function SpecialtySection() {
           ))}
         </div>
 
-        {/* ── Marcas ticker ── */}
+        {/* ── Ticker de marcas ── */}
         <div className="text-center mb-4">
           <span className="section-eyebrow">Marcas que trabajamos</span>
         </div>
@@ -54,11 +53,11 @@ export default function SpecialtySection() {
           </div>
         </div>
 
-        {/* ── CTA Inferior ── */}
+        {/* ── CTA ── */}
         <div className="text-center mt-5">
           <p className="text-white-50 mb-3">¿No encontrás lo que buscás? Consultanos directamente</p>
           <a
-            href={`https://wa.me/5491112345678?text=${encodeURIComponent('Hola! Necesito un repuesto específico...')}`}
+            href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-warning fw-bold px-5 py-3"

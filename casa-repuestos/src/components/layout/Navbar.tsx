@@ -2,21 +2,20 @@
 // Navbar — Menú principal sticky con smooth scroll
 // ============================================================
 import { useState, useEffect } from 'react';
-import { NAV_LINKS, BUSINESS_NAME, WHATSAPP_LINK } from '../../config/constants';
+import { NAV_LINKS, WHATSAPP_LINK } from '../../config/constants';
+import logoScalesi from '../../assets/local/logo-scalesi.png';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Detectar scroll para sombra
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Detectar sección activa con IntersectionObserver
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.href.replace('#', ''));
     const observers: IntersectionObserver[] = [];
@@ -44,21 +43,30 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`navbar navbar-expand-lg navbar-dark bg-dark navbar-custom fixed-top transition-base ${
+      className={`navbar navbar-expand-lg navbar-dark bg-dark navbar-custom fixed-top ${
         scrolled ? 'shadow-lg' : ''
       }`}
       style={{ transition: 'box-shadow 0.3s ease' }}
     >
       <div className="container">
-        {/* ── Logo / Marca ── */}
+        {/* ── Logo ── */}
         <a
-          className="navbar-brand navbar-brand-logo"
+          className="navbar-brand d-flex align-items-center"
           href="#inicio"
           onClick={(e) => { e.preventDefault(); handleNavClick('#inicio'); }}
         >
-          <i className="bi bi-gear-wide-connected me-2" style={{ color: '#FFC107' }}></i>
-          <span style={{ color: '#fff' }}>Repuestos</span>
-          <span className="brand-accent">YA</span>
+          <img
+            src={logoScalesi}
+            alt="Scalesi Hnos. Repuestos y Autopartes"
+            style={{
+              height: '52px',
+              width: 'auto',
+              objectFit: 'contain',
+              borderRadius: '4px',
+              background: '#fff',
+              padding: '2px 4px',
+            }}
+          />
         </a>
 
         {/* ── Toggler ── */}

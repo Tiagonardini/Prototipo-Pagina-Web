@@ -4,6 +4,7 @@
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import WhatsappFloat from './components/layout/WhatsappFloat';
+import MobileActionBar from './components/layout/MobileActionBar';
 import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
 import SpecialtySection from './components/sections/SpecialtySection';
@@ -28,8 +29,11 @@ function App() {
       {/* ── Pie de página ── */}
       <Footer />
 
-      {/* ── Botón flotante WhatsApp ── */}
+      {/* ── Botón flotante WhatsApp (solo desktop, d-none d-md-flex) ── */}
       <WhatsappFloat />
+
+      {/* ── Barra de acción fija inferior (solo mobile) ── */}
+      <MobileActionBar />
     </>
   );
 }
