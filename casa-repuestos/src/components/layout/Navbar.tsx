@@ -58,6 +58,8 @@ export default function Navbar() {
           <img
             src={logoScalesi}
             alt="Scalesi Hnos. Repuestos y Autopartes"
+            width="52"
+            height="52"
             style={{
               height: '52px',
               width: 'auto',

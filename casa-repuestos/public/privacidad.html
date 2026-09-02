@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Scalesi Hnos.</title>
+  <meta name="description" content="Política de Privacidad de Scalesi Hnos. SA. Información sobre el tratamiento de datos según la Ley 25.326." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/png" href="/logo-scalesi.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: #1A1A1A;
+      color: #e0e0e0;
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    /* Fondo sutil */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 10% 10%, rgba(255,193,7,0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,26,26,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar .logo {
+      background: #fff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+    }
+    .navbar .logo img { height: 40px; width: auto; display: block; }
+    .navbar a.back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #FFC107;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .navbar a.back:hover { opacity: 0.75; }
+
+    /* ── Contenido ── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .page-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .page-badge {
+      display: inline-block;
+      background: rgba(255,193,7,0.12);
+      border: 1px solid rgba(255,193,7,0.3);
+      color: #FFC107;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+    .update-date {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── Secciones ── */
+    .section {
+      margin-bottom: 2.25rem;
+    }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFC107;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.1rem;
+      background: #FFC107;
+      border-radius: 2px;
+    }
+    p {
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 0.75rem;
+    }
+    ul li {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.95rem;
+      padding: 0.3rem 0 0.3rem 1.25rem;
+      position: relative;
+    }
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #FFC107;
+      font-size: 0.8rem;
+    }
+
+    /* ── Tarjeta de contacto ── */
+    .contact-card {
+      background: rgba(255,193,7,0.06);
+      border: 1px solid rgba(255,193,7,0.2);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-top: 0.75rem;
+    }
+    .contact-card p { margin-bottom: 0.3rem; }
+    .contact-card strong { color: #FFC107; }
+
+    /* ── Footer ── */
+    .page-footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.8rem;
+    }
+    .page-footer a { color: #FFC107; text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="/logo-scalesi.png" alt="Scalesi Hnos." width="40" height="40" />
+    </div>
+    <a href="/" class="back">← Volver al inicio</a>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container">
+
+    <div class="page-header">
+      <div class="page-badge">Legal</div>
+      <h1>Política de Privacidad</h1>
+      <p class="update-date">Sitio web: scalesihnos.com · Última actualización: Septiembre de 2026</p>
+    </div>
+
+    <div class="section">
+      <h2>1. Responsable del Tratamiento de los Datos</h2>
+      <p>El presente sitio web es operado y administrado por <strong style="color:#FFC107">Scalesi Hnos. SA</strong>, empresa dedicada a la venta de repuestos y autopartes, con domicilio legal y comercial en Tucumán 43, Viedma, Provincia de Río Negro, República Argentina. En cumplimiento con la legislación vigente, Scalesi Hnos. SA asume el rol de responsable del tratamiento de los datos que pudieran registrarse con motivo de la navegación en este sitio.</p>
+    </div>
+
+    <div class="section">
+      <h2>2. Marco Legal Aplicable</h2>
+      <p>Esta Política de Privacidad se rige estrictamente por la <strong style="color:#fff">Ley de Protección de los Datos Personales de la República Argentina (Ley N° 25.326)</strong>, su decreto reglamentario y normas complementarias emitidas por la Agencia de Acceso a la Información Pública (AAIP).</p>
+    </div>
+
+    <div class="section">
+      <h2>3. Datos que No Recolectamos</h2>
+      <p>Para garantizar la tranquilidad y privacidad de los usuarios:</p>
+      <ul>
+        <li>El sitio web no cuenta con tienda online ni procesa transacciones comerciales o datos de pago.</li>
+        <li>El sitio web no dispone de formularios de contacto, registro de usuarios, creación de cuentas ni suscripción a boletines informativos.</li>
+        <li>No solicitamos, almacenamos ni procesamos información personal sensible como nombres, números de documento, correos electrónicos ni domicilios a través de la plataforma web.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>4. Recolección de Datos Estadísticos (Google Analytics 4)</h2>
+      <p>Este sitio web utiliza <strong style="color:#fff">Google Analytics 4 (GA4)</strong>, un servicio de análisis digital prestado por Google LLC.</p>
+      <ul>
+        <li><strong style="color:#fff">Finalidad:</strong> Medir el volumen de visitas, el rendimiento de la plataforma, el tipo de dispositivo utilizado (móvil o escritorio) y la procedencia geográfica estimada del tráfico, con el único objetivo de optimizar la experiencia técnica de navegación.</li>
+        <li><strong style="color:#fff">Cookies y Anonimización:</strong> GA4 utiliza cookies y tecnologías de rastreo técnico. La información recopilada es de carácter anónimo y agregado; no permite identificar individualmente a ningún visitante.</li>
+        <li><strong style="color:#fff">Control de Cookies:</strong> Podés inhabilitar o eliminar el uso de cookies en cualquier momento ajustando las preferencias de configuración de tu navegador de internet.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>5. Enlaces Externos y Canales de Comunicación</h2>
+      <p>El sitio incluye enlaces y botones que dirigen a canales de comunicación y plataformas externas (tales como WhatsApp, Instagram, Facebook y Google Maps).</p>
+      <ul>
+        <li>Al hacer clic en el enlace de WhatsApp, el usuario sale del sitio web para iniciar una conversación voluntaria y directa con nuestro equipo de atención.</li>
+        <li>La información compartida voluntariamente durante la comunicación por WhatsApp estará sujeta a los términos y políticas de privacidad de la plataforma Meta / WhatsApp, y será utilizada exclusivamente para responder a las consultas o cotizaciones solicitadas.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>6. Derechos del Titular de los Datos</h2>
+      <p>De conformidad con la Ley N° 25.326, los titulares de datos tienen derecho a ejercer sus facultades de acceso, rectificación, actualización y supresión de sus datos personales. Al no mantener este sitio bases de datos de usuarios registrados, cualquier consulta sobre el tratamiento de información puede canalizarse por los medios oficiales.</p>
+      <p>La <strong style="color:#fff">Agencia de Acceso a la Información Pública (AAIP)</strong>, órgano de control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que se interpongan con relación al incumplimiento de las normas sobre protección de datos personales.</p>
+    </div>
+
+    <div class="section">
+      <h2>7. Canales de Contacto</h2>
+      <p>Para cualquier duda, comentario o solicitud relacionada con esta Política de Privacidad o el funcionamiento del sitio, podés comunicarte directamente con la empresa:</p>
+      <div class="contact-card">
+        <p><strong>WhatsApp Oficial:</strong> +54 9 2920 419-019</p>
+        <p><strong>Teléfono Fijo:</strong> (02920) 429-157</p>
+        <p><strong>Dirección:</strong> Tucumán 43, Viedma, Río Negro, Argentina</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>8. Modificaciones a la Política</h2>
+      <p>Scalesi Hnos. SA se reserva el derecho de actualizar esta política cuando resulte necesario para reflejar mejoras en el sitio web o cambios regulatorios. Toda modificación será publicada en esta misma sección con su fecha de revisión correspondiente.</p>
+    </div>
+
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Scalesi Hnos. SA · Tucumán 43, Viedma, Río Negro · <a href="/">Volver al inicio</a></p>
+  </footer>
+
+</body>
+</html>

@@ -41,7 +41,8 @@ export const CLOSED_DAYS = 'Feriados: Consultar disponibilidad';
 // ── WhatsApp ─────────────────────────────────────────────────
 export const WHATSAPP_LINK = getWhatsAppLink();
 export const WHATSAPP_LINK_QUERY = getWhatsAppLink('Hola! Quisiera consultar el stock de un repuesto...');
-export const WHATSAPP_DISPLAY = '+54 (2920) 610-886';
+export const WHATSAPP_DISPLAY = '+54 (2920) 419-019';
+export const BUSINESS_PHONE_FIXED = '(2920) 429-157'; // Teléfono fijo
 
 // ── Redes Sociales ───────────────────────────────────────────
 export const SOCIAL_LINKS: SocialLink[] = [

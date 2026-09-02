@@ -11,6 +11,7 @@ import {
   GOOGLE_MAPS_EMBED_URL,
   WHATSAPP_LINK,
   WHATSAPP_DISPLAY,
+  BUSINESS_PHONE_FIXED,
   CLOSED_DAYS,
 } from '../../config/constants';
 
@@ -95,9 +96,13 @@ export default function ContactSection() {
                 <p className="mb-1">
                   Escribinos directamente y te respondemos a la brevedad.
                 </p>
-                <p className="fw-semibold text-dark mb-3">
-                  <i className="bi bi-telephone-fill me-2 text-success"></i>
+                <p className="fw-semibold text-dark mb-1">
+                  <i className="bi bi-whatsapp me-2 text-success"></i>
                   {WHATSAPP_DISPLAY}
+                </p>
+                <p className="fw-semibold text-dark mb-3">
+                  <i className="bi bi-telephone-fill me-2 text-secondary"></i>
+                  {BUSINESS_PHONE_FIXED} <span className="text-muted fw-normal small">(Tel. Fijo)</span>
                 </p>
                 <a
                   href={WHATSAPP_LINK}

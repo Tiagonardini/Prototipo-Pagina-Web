@@ -3,7 +3,7 @@
 // ============================================================
 import { BUSINESS_TAGLINE, WHATSAPP_LINK, FOUNDED_YEAR } from '../../config/constants';
 import logoScalesi from '../../assets/local/logo-scalesi.png';
-import localFoto from '../../assets/local/local-frente.jpg';
+import localFoto from '../../assets/local/local-frente.webp';
 
 const yearsInBusiness = new Date().getFullYear() - FOUNDED_YEAR;
 

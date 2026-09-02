@@ -7,6 +7,9 @@
 Options -MultiViews
 RewriteEngine On
 
+# ── Página de error 404 personalizada ────────────────────────
+ErrorDocument 404 /404.html
+
 # ── Forzar HTTPS (Cloudflare ya lo maneja, pero por seguridad) ─
 # Si Cloudflare está en modo "Full" o "Full (strict)", comentar
 # estas líneas para evitar bucles de redirección.
@@ -17,13 +20,13 @@ RewriteEngine On
 # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 # RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-# ── Enrutamiento SPA: redirigir todo a index.html ─────────────
-# Excepto si el archivo o directorio existe físicamente
+# ── Servir archivos y directorios existentes normalmente ──────
+# (No hay rutas de React en este sitio, solo anclas #hash)
+# Las rutas inexistentes caen al ErrorDocument 404 definido arriba.
 RewriteBase /
-RewriteRule ^index\.html$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
 
 # ── Caché de assets estáticos (Vite genera hashes únicos) ─────
 <IfModule mod_expires.c>
@@ -57,6 +60,10 @@ RewriteRule . /index.html [L]
   Header always set X-Content-Type-Options "nosniff"
   # Referrer policy
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Permissions Policy
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Content Security Policy
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleapis.com https://*.google.com https://*.gstatic.com; frame-src https://maps.google.com https://www.google.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.analytics.google.com; object-src 'none'; base-uri 'self';"
   # Cache-Control para index.html
   <FilesMatch "^index\.html$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"

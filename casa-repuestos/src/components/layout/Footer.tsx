@@ -24,6 +24,8 @@ export default function Footer() {
               <img
                 src={logoScalesi}
                 alt={`${BUSINESS_NAME} ${BUSINESS_TAGLINE}`}
+                width="68"
+                height="68"
                 style={{
                   height: '68px',
                   width: 'auto',
@@ -113,11 +115,33 @@ export default function Footer() {
 
         <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 pt-1">
           <p className="text-white-50 small mb-0">
-            &copy; {currentYear} <strong className="text-white">{BUSINESS_NAME}</strong>. Todos los derechos reservados.
+            &copy; {currentYear} <strong className="text-white">{BUSINESS_NAME}</strong> · CUIT 30-71015076-8 · Todos los derechos reservados.
           </p>
-          <p className="text-white-50 small mb-0">
-            Hecho con <i className="bi bi-heart-fill text-danger mx-1"></i> en Viedma, Patagonia
-          </p>
+          <div className="d-flex align-items-center gap-3">
+            <a
+              href="/privacidad.html"
+              className="text-white-50 small text-decoration-none"
+              style={{ transition: 'color 0.2s' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#FFC107')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '')}
+            >
+              Política de Privacidad
+            </a>
+            <span className="text-white-50 small">·</span>
+            <a
+              href="/terminos.html"
+              className="text-white-50 small text-decoration-none"
+              style={{ transition: 'color 0.2s' }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#FFC107')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '')}
+            >
+              Términos y Condiciones
+            </a>
+            <span className="text-white-50 small">·</span>
+            <p className="text-white-50 small mb-0">
+              Hecho con <i className="bi bi-heart-fill text-danger mx-1"></i> en Viedma, Rio Negro
+            </p>
+          </div>
         </div>
       </div>
     </footer>

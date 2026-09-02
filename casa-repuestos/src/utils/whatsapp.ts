@@ -2,8 +2,8 @@
 // Utilidades para WhatsApp
 // ============================================================
 
-// +54 (2920) 610886 → sin +, sin espacios ni guiones
-const WHATSAPP_NUMBER = '5492920610886';
+// +54 (2920) 419019 → sin +, sin espacios ni guiones
+const WHATSAPP_NUMBER = '5492920419019';
 
 /**
  * Genera un enlace de WhatsApp con un mensaje predefinido.
